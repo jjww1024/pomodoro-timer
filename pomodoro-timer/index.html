@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="집중과 휴식을 반복하는 포모도로 타이머. 브라우저에서 바로 사용하세요.">
   <title>Pomodoro Timer</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -454,7 +455,7 @@
 
     function notify(msg) {
       if ('Notification' in window && Notification.permission === 'granted') {
-        new Notification('Pomodoro', { body: msg, icon: '' });
+        new Notification('Pomodoro', { body: msg });
       }
     }
 
