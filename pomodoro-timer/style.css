@@ -1,0 +1,250 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: #1a1a2e;
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  user-select: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.snu-logo {
+  height: 52px;
+  width: auto;
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
+
+h1 {
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.5;
+}
+
+/* Mode tabs */
+.modes {
+  display: flex;
+  gap: 8px;
+}
+
+.mode-btn {
+  padding: 6px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: transparent;
+  color: rgba(255,255,255,0.45);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  letter-spacing: 0.05em;
+}
+
+.mode-btn.active {
+  background: rgba(255,255,255,0.12);
+  color: #fff;
+  border-color: rgba(255,255,255,0.3);
+}
+
+/* SVG ring timer */
+.ring-container {
+  position: relative;
+  width: 260px;
+  height: 260px;
+}
+
+.ring-svg {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: rgba(255,255,255,0.07);
+  stroke-width: 8;
+}
+
+.ring-progress {
+  fill: none;
+  stroke: #e63946;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear, stroke 0.4s;
+}
+
+.ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+#display {
+  font-size: 3.8rem;
+  font-weight: 200;
+  letter-spacing: 0.04em;
+  line-height: 1;
+}
+
+#mode-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.4;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.6);
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.btn-icon:hover { background: rgba(255,255,255,0.12); color: #fff; }
+
+#start-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: none;
+  background: #e63946;
+  color: #fff;
+  font-size: 1.4rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  box-shadow: 0 4px 20px rgba(230, 57, 70, 0.4);
+}
+
+#start-btn:hover { transform: scale(1.06); }
+#start-btn:active { transform: scale(0.97); }
+
+#start-btn.running { background: #457b9d; box-shadow: 0 4px 20px rgba(69,123,157,0.4); }
+
+/* Sessions */
+.sessions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.session-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  transition: background 0.3s;
+}
+
+.dot.filled { background: #e63946; border-color: #e63946; }
+.dot.break  { background: #2a9d8f; border-color: #2a9d8f; }
+
+.session-count {
+  font-size: 0.75rem;
+  opacity: 0.35;
+  letter-spacing: 0.1em;
+}
+
+/* Settings panel */
+.settings-panel {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 20px 24px;
+  width: 260px;
+}
+
+.settings-panel.open { display: flex; }
+
+.settings-panel label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  opacity: 0.7;
+}
+
+.settings-panel input[type=range] {
+  width: 120px;
+  accent-color: #e63946;
+}
+
+.settings-panel span {
+  min-width: 36px;
+  text-align: right;
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+
+/* notification toast */
+#toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(30,30,50,0.95);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: #eee;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  opacity: 0;
+  transition: all 0.35s cubic-bezier(.4,0,.2,1);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+#toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* focus ring color when in break mode */
+body.break-mode .ring-progress { stroke: #2a9d8f; }
+body.break-mode #start-btn { background: #2a9d8f; box-shadow: 0 4px 20px rgba(42,157,143,0.4); }
+body.long-break-mode .ring-progress { stroke: #2a9d8f; }
+body.long-break-mode #start-btn { background: #2a9d8f; box-shadow: 0 4px 20px rgba(42,157,143,0.4); }
