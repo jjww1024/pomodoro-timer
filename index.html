@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="집중과 휴식을 반복하는 포모도로 타이머. 브라우저에서 바로 사용하세요.">
+  <title>Pomodoro Timer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="header">
+    <img class="snu-logo" src="https://en.snu.ac.kr/webdata/uploads/eng/image/2020/02/about-symbol-bi_lg.png" alt="서울대학교" onerror="this.style.display='none'">
+    <h1>Pomodoro</h1>
+  </div>
+
+  <div class="modes">
+    <button class="mode-btn active" data-mode="focus">집중</button>
+    <button class="mode-btn" data-mode="break">짧은 휴식</button>
+    <button class="mode-btn" data-mode="long-break">긴 휴식</button>
+  </div>
+
+  <div class="ring-container">
+    <svg class="ring-svg" viewBox="0 0 260 260">
+      <circle class="ring-bg" cx="130" cy="130" r="116"/>
+      <circle class="ring-progress" id="ring" cx="130" cy="130" r="116"/>
+    </svg>
+    <div class="ring-center">
+      <div id="display">25:00</div>
+      <div id="mode-label">집중 시간</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn-icon" id="reset-btn" title="리셋">&#8635;</button>
+    <button id="start-btn" title="시작/일시정지">&#9654;</button>
+    <button class="btn-icon" id="settings-btn" title="설정">&#9881;</button>
+  </div>
+
+  <div class="sessions">
+    <div class="session-dots" id="dots"></div>
+    <div class="session-count" id="session-count">완료한 세션: 0</div>
+  </div>
+
+  <div class="settings-panel" id="settings-panel">
+    <label>
+      집중 시간
+      <input type="range" id="focus-dur" min="5" max="60" value="25" step="5">
+      <span id="focus-val">25분</span>
+    </label>
+    <label>
+      짧은 휴식
+      <input type="range" id="break-dur" min="1" max="15" value="5" step="1">
+      <span id="break-val">5분</span>
+    </label>
+    <label>
+      긴 휴식
+      <input type="range" id="long-break-dur" min="5" max="30" value="15" step="5">
+      <span id="long-break-val">15분</span>
+    </label>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
